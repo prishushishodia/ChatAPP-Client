@@ -18,6 +18,13 @@ import {
 import { useErrors, useAsyncMutation } from "../../hooks/hooks";
 import { setIsNewGroup } from "../../redux/reducers/misc";
 import toast from "react-hot-toast";
+import {
+  accentGradient,
+  bgInput,
+  textMuted,
+  textPrimary,
+  textSecondary,
+} from "../../constants/colors";
 
 const NewGroup = () => {
   const dispatch = useDispatch();
@@ -61,62 +68,51 @@ const NewGroup = () => {
   return (
     <Dialog open={isNewGroup} onClose={closeHandler}>
       <Stack
-        p={{ xs: "1.5rem", sm: "2.5rem" }}
+        p={{ xs: "1.5rem", sm: "2rem" }}
         width={{ xs: "90vw", sm: "25rem" }}
-        spacing={"1.5rem"}
-        sx={{
-          bgcolor: "#fef6f0",
-          borderRadius: "1.25rem",
-          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.2)",
-        }}
+        spacing="1.25rem"
       >
         <DialogTitle
           sx={{
             textAlign: "center",
-            fontWeight: "bold",
-            color: "#7a5c3e",
-            fontSize: "1.75rem",
+            fontWeight: 700,
+            color: textPrimary,
+            fontSize: "1.4rem",
+            p: 0,
           }}
         >
-          ✨ Create New Group
+          Create a group
         </DialogTitle>
 
         <TextField
-          label="Group Name"
+          label="Group name"
           value={GroupName.value}
           onChange={GroupName.changeHandler}
           InputProps={{
             sx: {
-              background: "#fff",
-              borderRadius: "0.5rem",
-              color: "#5c4438",
+              background: bgInput,
+              borderRadius: "0.625rem",
+              color: textPrimary,
             },
           }}
-          InputLabelProps={{ sx: { color: "#a58f7e" } }}
+          InputLabelProps={{ sx: { color: textSecondary } }}
         />
 
-        <Typography variant="body1" sx={{ color: "#5c4438", fontWeight: 500 }}>
-          Members
+        <Typography variant="body2" sx={{ color: textSecondary, fontWeight: 600 }}>
+          Members{selectedMembers.length > 0 ? ` · ${selectedMembers.length} selected` : ""}
         </Typography>
 
         <Stack
-          spacing={1}
+          spacing={0.5}
           sx={{
-            maxHeight: "200px",
+            maxHeight: "220px",
             overflowY: "auto",
             pr: "4px",
-            "&::-webkit-scrollbar": {
-              width: "4px",
-            },
-            "&::-webkit-scrollbar-thumb": {
-              backgroundColor: "#c2b2a3",
-              borderRadius: "2px",
-            },
           }}
         >
           {isLoading ? (
-            <Skeleton height={40} />
-          ) : (
+            <Skeleton variant="rounded" height={56} sx={{ bgcolor: bgInput, borderRadius: "0.875rem" }} />
+          ) : data?.friends?.length > 0 ? (
             data?.friends?.map((user) => (
               <UserItem
                 key={user._id}
@@ -125,36 +121,35 @@ const NewGroup = () => {
                 isAdded={selectedMembers.includes(user._id)}
               />
             ))
+          ) : (
+            <Typography variant="body2" textAlign="center" sx={{ color: textMuted, py: 2 }}>
+              Add some friends first to create a group
+            </Typography>
           )}
         </Stack>
 
-        <Stack direction="row" justifyContent="space-evenly">
+        <Stack direction="row" spacing={1.5} justifyContent="flex-end">
           <Button
-            variant="outlined"
+            variant="text"
             color="error"
-            size="large"
             onClick={closeHandler}
-            sx={{
-              borderRadius: "0.5rem",
-              textTransform: "none",
-              fontWeight: "bold",
-            }}
+            sx={{ fontWeight: 600 }}
           >
             Cancel
           </Button>
           <Button
             variant="contained"
-            size="large"
             onClick={SubmitHandler}
             disabled={isLoadingNewGroup}
             sx={{
-              background: "linear-gradient(90deg, #b499c9, #e9d5ff)",
-              color: "#4e3a2e",
-              fontWeight: "bold",
-              borderRadius: "0.5rem",
-              textTransform: "none",
+              background: accentGradient,
+              color: "#fff",
+              fontWeight: 700,
+              px: 3,
+              boxShadow: "0 4px 14px rgba(124, 92, 252, 0.35)",
               ":hover": {
-                background: "linear-gradient(90deg, #9d7fc0, #d3b9f3)",
+                background: accentGradient,
+                opacity: 0.92,
               },
             }}
           >

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import AppLayout from '../components/layout/AppLayout';
-import { IconButton, Skeleton, Stack } from '@mui/material';
+import { IconButton, Skeleton, Stack, Tooltip, Typography } from '@mui/material';
 import { AttachFile as AttachFileIcon, Send as SendIcon } from '@mui/icons-material';
 import { InputBox } from '../components/styles/StyledComponent';
 import FileMenu from '../components/dialogs/FileMenu';
@@ -9,12 +9,40 @@ import MessageComponent from '../components/shared/MessageComponent';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSocket } from '../sockets';
 import { useNavigate } from 'react-router-dom';
-import { ALERT, CHAT_JOINED, CHAT_LEAVED, NEW_MESSAGE, START_TYPING, STOP_TYPING } from '../constants/events';
+import { ALERT, CHAT_JOINED, CHAT_LEAVED, NEW_ATTACHMENT, NEW_MESSAGE, START_TYPING, STOP_TYPING } from '../constants/events';
 import { useChatDetailsQuery, useGetMessagesQuery } from '../redux/api/api';
 import { useErrors, useSocketEvents } from '../hooks/hooks';
 import { setIsFileMenu } from '../redux/reducers/misc';
 import { removeNewMessagesAlert } from '../redux/reducers/chat';
 import { TypingLoader } from '../components/layout/Loaders';
+import {
+  accentGradient,
+  bgDeep,
+  bgElevated,
+  bgHover,
+  bgSurface,
+  borderSubtle,
+  textMuted,
+  textSecondary,
+} from '../constants/colors';
+
+const ChatSkeleton = () => (
+  <Stack spacing={2} padding="1.25rem" height="100%" bgcolor={bgDeep}>
+    {Array.from({ length: 8 }).map((_, index) => (
+      <Skeleton
+        key={index}
+        variant="rounded"
+        height="3.5rem"
+        width={index % 2 === 0 ? "55%" : "45%"}
+        sx={{
+          bgcolor: bgElevated,
+          borderRadius: "1rem",
+          alignSelf: index % 2 === 0 ? "flex-start" : "flex-end",
+        }}
+      />
+    ))}
+  </Stack>
+);
 
 function Chat({ chatId }) {
 
@@ -144,6 +172,7 @@ function Chat({ chatId }) {
   const eventHandler = {
     [ALERT]: alertListener,
     [NEW_MESSAGE]: newMessagesListener,
+    [NEW_ATTACHMENT]: newMessagesListener,
     [START_TYPING]: startTypingListener,
     [STOP_TYPING]: stopTypingListener,
   };
@@ -154,22 +183,36 @@ function Chat({ chatId }) {
   const allMessages = [...oldMessages, ...messages];
 
   return chatDetails.isLoading ? (
-    <Skeleton />
+    <ChatSkeleton />
   ) : (
     <>
       <Stack
         ref={containerRef}
-        padding="1rem"
-        spacing="1rem"
-        bgcolor="#111B21"
+        padding="1.25rem"
+        spacing="0.25rem"
+        bgcolor={bgDeep}
         height="90%"
         sx={{
           overflowX: "hidden",
           overflowY: "auto",
-          borderRadius: "0.5rem",
-          border: "1px solid #1E2A30",
         }}
       >
+        {allMessages.length === 0 && (
+          <Stack
+            height="100%"
+            alignItems="center"
+            justifyContent="center"
+            spacing={1}
+          >
+            <Typography variant="h6" sx={{ color: textSecondary }}>
+              No messages yet
+            </Typography>
+            <Typography variant="body2" sx={{ color: textMuted }}>
+              Say hi and start the conversation 👋
+            </Typography>
+          </Stack>
+        )}
+
         {allMessages.map((i) => (
           <MessageComponent message={i} user={user} key={i._id} />
         ))}
@@ -182,52 +225,47 @@ function Chat({ chatId }) {
         <Stack
           direction="row"
           height="100%"
-          padding="1rem"
+          padding="0.75rem 1rem"
           alignItems="center"
-          position="relative"
+          spacing="0.75rem"
           sx={{
-            backgroundColor: "#1E2A30",
-            borderTop: "1px solid #2A3942",
+            backgroundColor: bgSurface,
+            borderTop: `1px solid ${borderSubtle}`,
           }}
         >
-          <IconButton
-            sx={{
-              position: "absolute",
-              left: "1.5rem",
-              rotate: "30deg",
-              color: "#8696A0",
-            }}
-            onClick={handleFileOpen}
-          >
-            <AttachFileIcon />
-          </IconButton>
+          <Tooltip title="Attach files">
+            <IconButton
+              sx={{
+                color: textSecondary,
+                "&:hover": { color: "#fff", bgcolor: bgHover },
+              }}
+              onClick={handleFileOpen}
+            >
+              <AttachFileIcon sx={{ rotate: "30deg" }} />
+            </IconButton>
+          </Tooltip>
 
           <InputBox
             placeholder="Type a message..."
             value={message}
             onChange={messageOnChange}
-            sx={{
-              background: "#2A3942",
-              color: "#E9EDEF",
-              pl: "3rem",
-              borderRadius: "2rem",
-              input: { color: "#E9EDEF" },
-            }}
+            style={{ padding: "0 1.25rem", height: "2.75rem" }}
           />
 
-          <IconButton
-            type="submit"
-            sx={{
-              rotate: "-30deg",
-              background: "#005C4B",
-              color: "white",
-              marginLeft: "1rem",
-              padding: "0.5rem",
-              ":hover": { background: "#0b5141" },
-            }}
-          >
-            <SendIcon />
-          </IconButton>
+          <Tooltip title="Send">
+            <IconButton
+              type="submit"
+              sx={{
+                background: accentGradient,
+                color: "white",
+                padding: "0.6rem",
+                transition: "transform 0.15s ease, opacity 0.2s ease",
+                ":hover": { opacity: 0.9, transform: "scale(1.05)" },
+              }}
+            >
+              <SendIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
         </Stack>
       </form>
 

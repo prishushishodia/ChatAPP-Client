@@ -9,10 +9,10 @@ import {
   Backdrop,
 } from '@mui/material';
 import {
-  Add as AddIcon,
+  GroupAdd as GroupAddIcon,
   Menu as MenuIcon,
   Search as SearchIcon,
-  Group as GroupIcon,
+  Groups as GroupsIcon,
   Logout as LogoutIcon,
   Notifications as NotificationsIcon,
 } from '@mui/icons-material';
@@ -30,6 +30,13 @@ import {
   setIsNewGroup,
   setIsNotification,
 } from '../../redux/reducers/misc';
+import {
+  accentTextGradient,
+  bgElevated,
+  bgHover,
+  borderSubtle,
+  textSecondary,
+} from '../../constants/colors';
 
 const Search = lazy(() => import('../specific/Search'));
 const Notifications = lazy(() => import('../specific/Notifications'));
@@ -72,9 +79,10 @@ function Header() {
         <AppBar
           position="static"
           sx={{
-            backgroundColor: '#1f2c34',
-            borderBottom: '1px solid #2a3942',
-            boxShadow: '0 2px 10px rgba(0,0,0,0.5)',
+            backgroundColor: bgElevated,
+            backgroundImage: 'none',
+            borderBottom: `1px solid ${borderSubtle}`,
+            boxShadow: '0 2px 12px rgba(0,0,0,0.35)',
           }}
         >
           <Toolbar>
@@ -82,17 +90,17 @@ function Header() {
               variant="h6"
               sx={{
                 display: { xs: 'none', sm: 'block' },
-                background: 'linear-gradient(90deg, #00A884, #25D366)',
+                background: accentTextGradient,
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
-                fontWeight: 'bold',
-                fontSize: '1.6rem',
-                letterSpacing: '1px',
-                fontFamily: `'Segoe UI', sans-serif`,
-                cursor: 'default',
+                fontWeight: 800,
+                fontSize: '1.5rem',
+                letterSpacing: '-0.02em',
+                cursor: 'pointer',
               }}
+              onClick={() => navigate('/')}
             >
-              Dribble
+              Threads
             </Typography>
 
             {/* Hamburger for Mobile */}
@@ -106,11 +114,11 @@ function Header() {
 
             {/* Action Buttons */}
             <Box>
-              <IconBtn title="Search" icon={<SearchIcon />} onClick={openSearch} />
-              <IconBtn title="New Group" icon={<AddIcon />} onClick={openNewGroup} />
+              <IconBtn title="Search people" icon={<SearchIcon />} onClick={openSearch} />
+              <IconBtn title="New group" icon={<GroupAddIcon />} onClick={openNewGroup} />
               <IconBtn
-                title="Manage Groups"
-                icon={<GroupIcon />}
+                title="Manage groups"
+                icon={<GroupsIcon />}
                 onClick={navigateToGroup}
               />
               <IconBtn
@@ -119,7 +127,7 @@ function Header() {
                 onClick={openNotification}
                 value={notificationCount}
               />
-              <IconBtn title="Logout" icon={<LogoutIcon />} onClick={logoutHandler} />
+              <IconBtn title="Log out" icon={<LogoutIcon />} onClick={logoutHandler} />
             </Box>
           </Toolbar>
         </AppBar>
@@ -148,13 +156,15 @@ const IconBtn = ({ title, icon, onClick, value }) => {
   return (
     <Tooltip title={title}>
       <IconButton
-        color="inherit"
         size="large"
         onClick={onClick}
         sx={{
-          mx: 0.5,
+          mx: 0.25,
+          color: textSecondary,
+          transition: 'color 0.2s ease, background-color 0.2s ease',
           '&:hover': {
-            bgcolor: '#2A3942',
+            bgcolor: bgHover,
+            color: '#fff',
           },
         }}
       >

@@ -10,6 +10,7 @@ import {
   Edit as EditIcon,
   KeyboardBackspace as KeyboardBackspaceIcon,
   Menu as MenuIcon,
+  GroupsOutlined as GroupsOutlinedIcon,
 } from "@mui/icons-material";
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Suspense, lazy, memo, useEffect, useState } from 'react';
@@ -27,6 +28,23 @@ import { useAsyncMutation, useErrors } from '../hooks/hooks';
 import LayoutLoader from "../components/layout/Loaders";
 import { useDispatch, useSelector } from 'react-redux';
 import { setIsAddMember } from '../redux/reducers/misc';
+import {
+  accent,
+  accentGradient,
+  accentSoft,
+  bgDeep,
+  bgElevated,
+  bgHover,
+  bgInput,
+  bgSurface,
+  borderSubtle,
+  borderStrong,
+  danger,
+  dangerSoft,
+  textMuted,
+  textPrimary,
+  textSecondary,
+} from '../constants/colors';
 
 const ConfirmDeleteDialog = lazy(() =>
   import("../components/dialogs/ConfirmDeleteDialog")
@@ -107,19 +125,20 @@ function Group() {
         }}
       >
         <IconButton onClick={handleMobile}>
-          <MenuIcon sx={{ color: "#8696A0" }} />
+          <MenuIcon sx={{ color: textSecondary }} />
         </IconButton>
       </Box>
 
-      <Tooltip title="Back">
+      <Tooltip title="Back to chats">
         <IconButton
           sx={{
             position: "absolute",
             top: "2rem",
             left: "2rem",
-            bgcolor: "#202C33",
-            color: "#E9EDEF",
-            ":hover": { bgcolor: "#2A3942" },
+            bgcolor: bgElevated,
+            border: `1px solid ${borderSubtle}`,
+            color: textPrimary,
+            ":hover": { bgcolor: bgHover },
           }}
           onClick={NavigateBack}
         >
@@ -130,38 +149,43 @@ function Group() {
   );
 
   const GroupName = (
-    <Stack direction="row" alignItems="center" justifyContent="center" spacing="1rem" padding="3rem">
+    <Stack direction="row" alignItems="center" justifyContent="center" spacing="1rem" padding="3rem 1rem 1.5rem">
       {isEdit ? (
         <>
           <TextField
             value={groupNameUpdatedValue}
             onChange={(e) => setGroupNameUpdatedValue(e.target.value)}
-            label="Group Name"
+            label="Group name"
             variant="outlined"
             sx={{
-              input: { color: "#E9EDEF" },
-              label: { color: "#8696A0" },
-              fieldset: { borderColor: "#2A3942" }
+              input: { color: textPrimary },
+              label: { color: textSecondary },
+              fieldset: { borderColor: borderStrong }
             }}
           />
-          <IconButton onClick={updateGroupName} disabled={isLoadingGroupName}>
-            <DoneIcon sx={{ color: "#00A884" }} />
-          </IconButton>
+          <Tooltip title="Save name">
+            <IconButton onClick={updateGroupName} disabled={isLoadingGroupName}>
+              <DoneIcon sx={{ color: accent }} />
+            </IconButton>
+          </Tooltip>
         </>
       ) : (
         <>
           <Typography
             variant="h4"
             sx={{
-              color: "#E9EDEF",
-              fontWeight: "bold",
+              color: textPrimary,
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
             }}
           >
             {groupName}
           </Typography>
-          <IconButton onClick={() => setIsEdit(true)} disabled={isLoadingGroupName}>
-            <EditIcon sx={{ color: "#8696A0" }} />
-          </IconButton>
+          <Tooltip title="Rename group">
+            <IconButton onClick={() => setIsEdit(true)} disabled={isLoadingGroupName}>
+              <EditIcon sx={{ color: textSecondary }} />
+            </IconButton>
+          </Tooltip>
         </>
       )}
     </Stack>
@@ -171,16 +195,20 @@ function Group() {
     <Stack
       direction={{ xs: "column-reverse", sm: "row" }}
       spacing="1rem"
-      p={{ xs: "0", sm: "1rem", md: "1rem 4rem" }}
+      p={{ xs: "1rem 0", sm: "1rem", md: "1rem 4rem" }}
     >
       <Button
         size="large"
-        color="error"
         startIcon={<DeleteIcon />}
         onClick={openConfirmDeleteHandler}
-        sx={{ bgcolor: "#c62828", color: "#fff", ":hover": { bgcolor: "#b71c1c" } }}
+        sx={{
+          color: danger,
+          bgcolor: dangerSoft,
+          fontWeight: 600,
+          ":hover": { bgcolor: "rgba(248, 113, 113, 0.22)" },
+        }}
       >
-        Delete Group
+        Delete group
       </Button>
       <Button
         size="large"
@@ -188,15 +216,17 @@ function Group() {
         startIcon={<AddIcon />}
         onClick={openAddMemberHandler}
         sx={{
-          background: "#00A884",
+          background: accentGradient,
           color: "#fff",
-          fontWeight: "bold",
+          fontWeight: 700,
+          boxShadow: "0 4px 14px rgba(124, 92, 252, 0.35)",
           ":hover": {
-            background: "#019875",
+            background: accentGradient,
+            opacity: 0.92,
           },
         }}
       >
-        Add Member
+        Add member
       </Button>
     </Stack>
   );
@@ -208,17 +238,15 @@ function Group() {
       container
       height="100vh"
       sx={{
-        background: "#111B21",
-        color: "#E9EDEF",
-        fontFamily: "Inter, sans-serif",
+        background: bgDeep,
+        color: textPrimary,
       }}
     >
       <Grid2
         sx={{
           display: { xs: "none", sm: "block" },
-          width: "60vw",
-          background: "#202C33",
-          borderRight: "1px solid #2A3942",
+          background: bgSurface,
+          borderRight: `1px solid ${borderSubtle}`,
         }}
         size={{ sm: 4 }}
       >
@@ -226,7 +254,7 @@ function Group() {
       </Grid2>
 
       <Grid2
-        size={{ sm: 8, md: 8 }}
+        size={{ xs: 12, sm: 8 }}
         sx={{
           display: "flex",
           flexDirection: "column",
@@ -236,23 +264,30 @@ function Group() {
         }}
       >
         {IconButtons}
-        {groupName && (
+        {groupName ? (
           <>
             {GroupName}
-            <Typography margin="2rem" alignSelf="flex-start" variant="body1" color="#8696A0">
-              Members
+            <Typography
+              margin="1rem 0 0.5rem"
+              alignSelf="flex-start"
+              variant="overline"
+              sx={{ color: textSecondary, fontWeight: 700, letterSpacing: "0.08em" }}
+            >
+              Members · {members.length}
             </Typography>
             <Stack
               maxWidth="45rem"
               width="100%"
               boxSizing="border-box"
-              padding={{ sm: "1rem", xs: "0", md: "1rem 4rem" }}
-              spacing="2rem"
+              padding={{ sm: "0.5rem", xs: "0", md: "0.5rem 2rem" }}
+              spacing="0.5rem"
               height="50vh"
               overflow="auto"
             >
               {isLoadingRemoveMember ? (
-                <CircularProgress />
+                <Stack alignItems="center" py={4}>
+                  <CircularProgress size={28} sx={{ color: accent }} />
+                </Stack>
               ) : (
                 members.map((i) => (
                   <UserItem
@@ -260,11 +295,10 @@ function Group() {
                     key={i._id}
                     isAdded
                     styling={{
-                      boxShadow: "0 4px 12px rgba(0, 0, 0, 0.2)",
-                      padding: "1rem 2rem",
-                      borderRadius: "1rem",
-                      bgcolor: "#202C33",
-                      color: "#E9EDEF",
+                      boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+                      padding: "0.75rem 1.25rem",
+                      borderRadius: "0.875rem",
+                      bgcolor: bgElevated,
                     }}
                     handler={removeMemberHandler}
                   />
@@ -273,6 +307,16 @@ function Group() {
             </Stack>
             {ButtonGroup}
           </>
+        ) : (
+          <Stack height="100%" alignItems="center" justifyContent="center" spacing={1.5}>
+            <GroupsOutlinedIcon sx={{ fontSize: "3.5rem", color: textMuted }} />
+            <Typography variant="h6" sx={{ color: textSecondary }}>
+              Manage your groups
+            </Typography>
+            <Typography variant="body2" sx={{ color: textMuted }}>
+              Select a group from the list to rename it or manage members
+            </Typography>
+          </Stack>
         )}
       </Grid2>
 
@@ -290,8 +334,13 @@ function Group() {
           />
         </Suspense>
       )}
-      <Drawer sx={{ display: { xs: "block", sm: "none" } }} open={isMobileMenuOpen} onClose={handleMobileClose}>
-        <GroupList w="35vh" myGroups={myGroups?.data?.groups} chatId={chatId} />
+      <Drawer
+        sx={{ display: { xs: "block", sm: "none" } }}
+        open={isMobileMenuOpen}
+        onClose={handleMobileClose}
+        PaperProps={{ sx: { bgcolor: bgSurface, backgroundImage: "none" } }}
+      >
+        <GroupList w="70vw" myGroups={myGroups?.data?.groups} chatId={chatId} />
       </Drawer>
     </Grid2>
   );
@@ -301,16 +350,28 @@ const GroupList = ({ w = "100%", myGroups = [], chatId }) => (
   <Stack
     width={w}
     sx={{
-      background: "#1E2A30",
+      background: bgSurface,
       height: "100vh",
       overflow: "auto",
+      paddingY: "0.5rem",
     }}
   >
+    <Typography
+      variant="overline"
+      sx={{
+        color: textSecondary,
+        fontWeight: 700,
+        letterSpacing: "0.08em",
+        padding: "0.75rem 1.25rem 0.25rem",
+      }}
+    >
+      Your groups
+    </Typography>
     {myGroups.length > 0 ? (
       myGroups.map((group) => <GroupListItem group={group} chatId={chatId} key={group._id} />)
     ) : (
-      <Typography textAlign="center" padding="1rem" color="#8696A0">
-        No groups
+      <Typography textAlign="center" padding="1.5rem" variant="body2" sx={{ color: textMuted }}>
+        You haven't created any groups yet
       </Typography>
     )}
   </Stack>
@@ -318,6 +379,7 @@ const GroupList = ({ w = "100%", myGroups = [], chatId }) => (
 
 const GroupListItem = memo(({ group, chatId }) => {
   const { name, avatar, _id } = group;
+  const isActive = chatId === _id;
   return (
     <Link
       to={`?group=${_id}`}
@@ -330,12 +392,17 @@ const GroupListItem = memo(({ group, chatId }) => {
         spacing="1rem"
         alignItems="center"
         sx={{
-          padding: "1rem",
-          ":hover": { bgcolor: "#2A3942" },
+          padding: "0.75rem 1rem",
+          margin: "0.125rem 0.5rem",
+          borderRadius: "0.75rem",
+          bgcolor: isActive ? accentSoft : "transparent",
+          borderLeft: isActive ? `3px solid ${accent}` : "3px solid transparent",
+          transition: "background-color 0.2s ease",
+          ":hover": { bgcolor: isActive ? accentSoft : bgInput },
         }}
       >
         <AvatarCard avatar={avatar} />
-        <Typography color="#E9EDEF" fontWeight="500">
+        <Typography color={textPrimary} fontWeight={600} noWrap>
           {name}
         </Typography>
       </Stack>

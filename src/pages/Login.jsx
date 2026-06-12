@@ -18,6 +18,25 @@ import axios from "axios";
 import { server } from '../constants/config';
 import toast from "react-hot-toast";
 import { userExists } from "../redux/reducers/auth.js";
+import {
+  accent,
+  accentDark,
+  accentGradient,
+  accentTextGradient,
+  bgDeep,
+  bgElevated,
+  bgInput,
+  borderSubtle,
+  textPrimary,
+  textSecondary,
+} from '../constants/colors.js';
+
+const fieldProps = {
+  InputProps: {
+    sx: { background: bgInput, color: textPrimary, borderRadius: "0.625rem" },
+  },
+  InputLabelProps: { sx: { color: textSecondary } },
+};
 
 function Login() {
   const [isLogin, setIsLogin] = useState(true);
@@ -34,7 +53,8 @@ function Login() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    const toastId = toast.loading("Logging In...");
+    setIsLoading(true);
+    const toastId = toast.loading("Logging in...");
     const config = {
       withCredentials: true,
       headers: { "Content-Type": "application/json" }
@@ -45,7 +65,7 @@ function Login() {
       dispatch(userExists(data.user));
       toast.success(data.message, { id: toastId });
     } catch (error) {
-      toast.error(error?.response?.data?.message || "Something Went Wrong", { id: toastId });
+      toast.error(error?.response?.data?.message || "Something went wrong", { id: toastId });
     } finally {
       setIsLoading(false);
     }
@@ -53,7 +73,8 @@ function Login() {
 
   const handleSignUp = async (e) => {
     e.preventDefault();
-    const toastId = toast.loading("Signing Up...");
+    setIsLoading(true);
+    const toastId = toast.loading("Creating your account...");
     const config = {
       withCredentials: true,
       headers: { "Content-Type": "multipart/form-data" }
@@ -71,16 +92,31 @@ function Login() {
       dispatch(userExists(data.user));
       toast.success(data.message, { id: toastId });
     } catch (error) {
-      toast.error(error?.response?.data?.message || "Something Went Wrong", { id: toastId });
+      toast.error(error?.response?.data?.message || "Something went wrong", { id: toastId });
     } finally {
       setIsLoading(false);
     }
   };
 
+  const submitButtonSx = {
+    marginTop: 2,
+    py: 1.1,
+    background: accentGradient,
+    color: "#fff",
+    fontWeight: 700,
+    fontSize: "0.95rem",
+    borderRadius: "0.625rem",
+    boxShadow: "0 4px 16px rgba(124, 92, 252, 0.35)",
+    ":hover": {
+      background: accentGradient,
+      opacity: 0.92,
+    },
+  };
+
   return (
     <div style={{
       minHeight: "100vh",
-      backgroundColor: "#111B21",
+      background: `radial-gradient(ellipse at top, rgba(124, 92, 252, 0.12), transparent 55%), ${bgDeep}`,
       display: "flex",
       justifyContent: "center",
       alignItems: "center",
@@ -92,23 +128,27 @@ function Login() {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          borderRadius: "1.5rem",
-          border: "1px solid #2A3942",
-          backgroundColor: "#202C33",
-          backdropFilter: "blur(12px)",
-          boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
+          borderRadius: "1.25rem",
+          border: `1px solid ${borderSubtle}`,
+          backgroundColor: bgElevated,
+          backgroundImage: "none",
+          boxShadow: "0 16px 48px rgba(0,0,0,0.4)",
         }}>
           <Typography variant="h4" sx={{
-            mb: 2,
-            fontWeight: "600",
-            fontFamily: "'Segoe UI', sans-serif",
-            color: "#E9EDEF"
+            fontWeight: 800,
+            letterSpacing: "-0.02em",
+            background: accentTextGradient,
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
           }}>
-            {isLogin ? "LOGIN" : "Create Account"}
+            Threads
+          </Typography>
+          <Typography variant="body2" sx={{ mb: 2, mt: 0.5, color: textSecondary }}>
+            {isLogin ? "Welcome back — log in to continue" : "Create your account to get started"}
           </Typography>
 
           {isLogin ? (
-            <form style={{ width: "100%", marginTop: "1rem" }} onSubmit={handleLogin}>
+            <form style={{ width: "100%", marginTop: "0.5rem" }} onSubmit={handleLogin}>
               <TextField
                 required
                 fullWidth
@@ -117,8 +157,7 @@ function Login() {
                 variant="outlined"
                 value={username.value}
                 onChange={username.changeHandler}
-                InputProps={{ sx: { background: "#2A3942", color: "#E9EDEF", borderRadius: "0.5rem" } }}
-                InputLabelProps={{ sx: { color: "#8696A0" } }}
+                {...fieldProps}
               />
               <TextField
                 required
@@ -129,53 +168,42 @@ function Login() {
                 variant="outlined"
                 value={password.value}
                 onChange={password.changeHandler}
-                InputProps={{ sx: { background: "#2A3942", color: "#E9EDEF", borderRadius: "0.5rem" } }}
-                InputLabelProps={{ sx: { color: "#8696A0" } }}
+                {...fieldProps}
               />
               <Button
-                sx={{
-                  marginTop: 2,
-                  background: "#00A884",
-                  color: "#fff",
-                  fontWeight: "bold",
-                  borderRadius: "0.5rem",
-                  ":hover": {
-                    background: "#00A884",
-                    opacity: 0.9
-                  }
-                }}
+                sx={submitButtonSx}
                 variant="contained"
                 fullWidth
                 disabled={isLoading}
                 type="submit"
               >
-                Login
+                Log in
               </Button>
 
-              <Typography textAlign="center" m="1.5rem" color="#8696A0">
-                OR
+              <Typography textAlign="center" m="1.25rem" color={textSecondary} variant="body2">
+                New to Threads?
               </Typography>
 
-              <Button variant="text" fullWidth onClick={toggleLogin} disabled={isLoading} sx={{ color: "#00A884" }}>
-                Sign Up
+              <Button variant="text" fullWidth onClick={toggleLogin} disabled={isLoading} sx={{ color: accent, fontWeight: 600 }}>
+                Create an account
               </Button>
             </form>
           ) : (
             <>
-              <Stack position="relative" width="10rem" margin="auto">
-                <Avatar sx={{ width: "10rem", height: "10rem", objectFit: "contain" }} src={avatar.preview} />
+              <Stack position="relative" width="8rem" margin="auto">
+                <Avatar sx={{ width: "8rem", height: "8rem", objectFit: "contain", border: `3px solid ${accent}` }} src={avatar.preview} />
                 <IconButton
                   sx={{
                     position: "absolute",
                     bottom: "0",
                     right: "0",
                     color: "white",
-                    bgcolor: "#00A884",
-                    ":hover": { bgcolor: "#01956f" }
+                    bgcolor: accent,
+                    ":hover": { bgcolor: accentDark }
                   }}
                   component="label"
                 >
-                  <CameraAltIcon />
+                  <CameraAltIcon fontSize="small" />
                   <VisuallyHiddenInput type="file" onChange={avatar.changeHandler} />
                 </IconButton>
               </Stack>
@@ -194,8 +222,7 @@ function Login() {
                   variant="outlined"
                   value={name.value}
                   onChange={name.changeHandler}
-                  InputProps={{ sx: { background: "#2A3942", color: "#E9EDEF", borderRadius: "0.5rem" } }}
-                  InputLabelProps={{ sx: { color: "#8696A0" } }}
+                  {...fieldProps}
                 />
                 <TextField
                   required
@@ -205,8 +232,7 @@ function Login() {
                   variant="outlined"
                   value={bio.value}
                   onChange={bio.changeHandler}
-                  InputProps={{ sx: { background: "#2A3942", color: "#E9EDEF", borderRadius: "0.5rem" } }}
-                  InputLabelProps={{ sx: { color: "#8696A0" } }}
+                  {...fieldProps}
                 />
                 <TextField
                   required
@@ -216,8 +242,7 @@ function Login() {
                   variant="outlined"
                   value={username.value}
                   onChange={username.changeHandler}
-                  InputProps={{ sx: { background: "#2A3942", color: "#E9EDEF", borderRadius: "0.5rem" } }}
-                  InputLabelProps={{ sx: { color: "#8696A0" } }}
+                  {...fieldProps}
                 />
                 {username.error && (
                   <Typography color="error" variant="caption">
@@ -233,35 +258,25 @@ function Login() {
                   variant="outlined"
                   value={password.value}
                   onChange={password.changeHandler}
-                  InputProps={{ sx: { background: "#2A3942", color: "#E9EDEF", borderRadius: "0.5rem" } }}
-                  InputLabelProps={{ sx: { color: "#8696A0" } }}
+                  {...fieldProps}
                 />
 
                 <Button
-                  sx={{
-                    marginTop: 2,
-                    background: "#00A884",
-                    color: "#fff",
-                    fontWeight: "bold",
-                    borderRadius: "0.5rem",
-                    ":hover": {
-                      background: "#01956f"
-                    }
-                  }}
+                  sx={submitButtonSx}
                   variant="contained"
                   fullWidth
                   disabled={isLoading}
                   type="submit"
                 >
-                  Sign Up
+                  Sign up
                 </Button>
 
-                <Typography textAlign="center" m="1.5rem" color="#8696A0">
-                  OR
+                <Typography textAlign="center" m="1.25rem" color={textSecondary} variant="body2">
+                  Already have an account?
                 </Typography>
 
-                <Button variant="text" fullWidth onClick={toggleLogin} disabled={isLoading} sx={{ color: "#00A884" }}>
-                  Login
+                <Button variant="text" fullWidth onClick={toggleLogin} disabled={isLoading} sx={{ color: accent, fontWeight: 600 }}>
+                  Log in
                 </Button>
               </form>
             </>

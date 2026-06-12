@@ -2,8 +2,8 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 
 const Title = ({
-  title = "DRIBBLE",
-  description = "this is the Chat App called DRIBBLE",
+  title = "Threads",
+  description = "Threads — fast, simple, real-time messaging.",
 }) => {
   return (
     <Helmet>

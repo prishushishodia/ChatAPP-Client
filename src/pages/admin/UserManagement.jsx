@@ -5,6 +5,7 @@ import Table from "../../components/shared/Table";
 import { useErrors } from "../../hooks/hooks";
 import { transformImage } from "../../lib/features";
 import { useGetUserStatsQuery } from "../../redux/api/api";
+import { bgElevated } from "../../constants/colors";
 
 const columns = [
   {
@@ -49,7 +50,7 @@ const columns = [
 ];
 
 const UserManagement = () => {
-  const { loading, data, error, isError } = useGetUserStatsQuery("");
+  const { isLoading, data, error, isError } = useGetUserStatsQuery("");
 
   useErrors([{ isError, error }]);
 
@@ -69,27 +70,11 @@ const UserManagement = () => {
 
   return (
     <AdminLayout>
-      <div style={{ backgroundColor: "#121212", minHeight: "100vh", padding: "2rem", color: "#fff" }}>
-        {loading ? (
-          <Skeleton height={"100vh"} sx={{ bgcolor: "#1e1e1e" }} />
+      <div style={{ minHeight: "100vh", padding: "2rem 0" }}>
+        {isLoading ? (
+          <Skeleton variant="rounded" height="85vh" sx={{ bgcolor: bgElevated, mx: "2rem", borderRadius: "1rem" }} />
         ) : (
-          <Table
-            heading={"All Users"}
-            columns={columns}
-            rows={rows}
-            sx={{
-              bgcolor: "#1e1e1e",
-              color: "#fff",
-              borderRadius: "1rem",
-              padding: "1rem",
-              "& .table-header": {
-                color: "#00ADEF",
-              },
-              "& .MuiTableCell-root": {
-                borderBottom: "1px solid rgba(255,255,255,0.1)",
-              },
-            }}
-          />
+          <Table heading="Users" columns={columns} rows={rows} />
         )}
       </div>
     </AdminLayout>

@@ -7,6 +7,7 @@ import {
   List,
   Stack,
   TextField,
+  Typography,
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -17,6 +18,12 @@ import {
 } from "../../redux/api/api";
 import { setIsSearch } from "../../redux/reducers/misc";
 import UserItem from "../shared/UserItem";
+import {
+  bgInput,
+  textMuted,
+  textPrimary,
+  textSecondary,
+} from "../../constants/colors";
 
 export default function Search() {
   const { isSearch } = useSelector((state) => state.misc);
@@ -57,21 +64,17 @@ export default function Search() {
         p={{ xs: "1.5rem", sm: "2rem" }}
         width={{ xs: "90vw", sm: "25rem" }}
         spacing={2}
-        sx={{
-          bgcolor: "#fdf6f0",
-          borderRadius: "1.25rem",
-          boxShadow: "0 12px 32px rgba(0, 0, 0, 0.25)",
-        }}
       >
         <DialogTitle
           sx={{
             textAlign: "center",
-            fontWeight: "bold",
-            fontSize: "1.75rem",
-            color: "#7a5c3e",
+            fontWeight: 700,
+            fontSize: "1.4rem",
+            color: textPrimary,
+            p: 0,
           }}
         >
-          🔍 Find People
+          Find people
         </DialogTitle>
 
         <TextField
@@ -80,20 +83,18 @@ export default function Search() {
           variant="outlined"
           size="small"
           placeholder="Search by username"
+          autoFocus
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon sx={{ color: "#a58f7e" }} />
+                <SearchIcon sx={{ color: textSecondary }} />
               </InputAdornment>
             ),
             sx: {
-              background: "#fff",
-              color: "#5c4438",
-              borderRadius: "0.5rem",
+              background: bgInput,
+              color: textPrimary,
+              borderRadius: "0.625rem",
             },
-          }}
-          InputLabelProps={{
-            sx: { color: "#a58f7e" },
           }}
         />
 
@@ -102,15 +103,17 @@ export default function Search() {
             maxHeight: "300px",
             overflowY: "auto",
             pr: "4px",
-            "&::-webkit-scrollbar": {
-              width: "4px",
-            },
-            "&::-webkit-scrollbar-thumb": {
-              backgroundColor: "#c2b2a3",
-              borderRadius: "2px",
-            },
           }}
         >
+          {users.length === 0 && search.value && (
+            <Typography
+              variant="body2"
+              textAlign="center"
+              sx={{ color: textMuted, py: 2 }}
+            >
+              No one found for “{search.value}”
+            </Typography>
+          )}
           {users.map((user) => (
             <UserItem
               key={user._id}

@@ -1,10 +1,17 @@
 import { Box, Typography } from '@mui/material';
 import React, { memo } from 'react';
-import { lightBlue } from '../../constants/colors';
 import moment from 'moment';
 import { fileFormat } from '../../lib/features';
 import RenderAttachments from './RenderAttachments';
 import { motion } from 'framer-motion';
+import {
+  borderSubtle,
+  bubbleMine,
+  bubbleTheirs,
+  info,
+  textPrimary,
+  textSecondary,
+} from '../../constants/colors';
 
 const MessageComponent = ({ message, user }) => {
   const { sender, content, attachments = [], createdAt } = message;
@@ -14,28 +21,31 @@ const MessageComponent = ({ message, user }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: sameSender ? "50%" : "-50%" }}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.3 }}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
       style={{
         alignSelf: sameSender ? 'flex-end' : 'flex-start',
-        backgroundColor: sameSender ? '#2196F3' : '#1e1e2f',
-        color: sameSender ? 'white' : '#d1d1d1',
-        borderRadius: '1rem',
-        padding: '0.75rem 1rem',
-        marginBottom: '0.75rem',
+        background: sameSender ? bubbleMine : bubbleTheirs,
+        color: sameSender ? '#fff' : textPrimary,
+        border: sameSender ? 'none' : `1px solid ${borderSubtle}`,
+        borderRadius: sameSender
+          ? '1rem 1rem 0.25rem 1rem'
+          : '1rem 1rem 1rem 0.25rem',
+        padding: '0.6rem 0.9rem',
+        marginBottom: '0.6rem',
         maxWidth: '75%',
         wordBreak: 'break-word',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
       }}
     >
       {/* Show sender's name if it's not the same user */}
       {!sameSender && (
         <Typography
-          color={lightBlue}
+          color={info}
           fontWeight="600"
           variant="caption"
-          sx={{ marginBottom: '0.25rem' }}
+          sx={{ display: 'block', marginBottom: '0.15rem' }}
         >
           {sender.name}
         </Typography>
@@ -45,7 +55,12 @@ const MessageComponent = ({ message, user }) => {
       {content && (
         <Typography
           variant="body1"
-          sx={{ color: sameSender ? "#fff" : "#e0e0e0", marginBottom: attachments.length > 0 ? "0.5rem" : 0 }}
+          sx={{
+            color: sameSender ? '#fff' : textPrimary,
+            fontSize: '0.95rem',
+            lineHeight: 1.5,
+            marginBottom: attachments.length > 0 ? '0.5rem' : 0,
+          }}
         >
           {content}
         </Typography>
@@ -64,7 +79,10 @@ const MessageComponent = ({ message, user }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                style={{ color: sameSender ? "#fff" : "#c5c5c5", textDecoration: "underline" }}
+                style={{
+                  color: sameSender ? '#fff' : textSecondary,
+                  textDecoration: 'underline',
+                }}
               >
                 {RenderAttachments(file, url)}
               </a>
@@ -76,11 +94,11 @@ const MessageComponent = ({ message, user }) => {
       <Typography
         variant="caption"
         sx={{
-          display: "block",
-          textAlign: "right",
-          marginTop: "0.5rem",
-          color: sameSender ? "#cbe6ff" : "#999",
-          fontSize: "0.7rem",
+          display: 'block',
+          textAlign: 'right',
+          marginTop: '0.25rem',
+          color: sameSender ? 'rgba(255,255,255,0.7)' : textSecondary,
+          fontSize: '0.68rem',
         }}
       >
         {timeAgo}

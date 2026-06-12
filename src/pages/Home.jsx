@@ -1,11 +1,41 @@
 import React from "react";
 import AppLayout from "../components/layout/AppLayout";
-import { Box, Typography } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
+import {
+  ForumOutlined as ForumOutlinedIcon,
+  SearchOutlined as SearchOutlinedIcon,
+  GroupAddOutlined as GroupAddOutlinedIcon,
+} from "@mui/icons-material";
+import { motion } from "framer-motion";
+import {
+  accentSoft,
+  accentTextGradient,
+  bgDeep,
+  bgElevated,
+  borderSubtle,
+  textPrimary,
+  textSecondary,
+} from "../constants/colors";
+
+const tips = [
+  {
+    icon: <SearchOutlinedIcon fontSize="small" />,
+    text: "Use Search to find people and send friend requests",
+  },
+  {
+    icon: <GroupAddOutlinedIcon fontSize="small" />,
+    text: "Create a group and chat with everyone at once",
+  },
+  {
+    icon: <ForumOutlinedIcon fontSize="small" />,
+    text: "Pick a conversation from the sidebar to jump back in",
+  },
+];
 
 const Home = () => {
   return (
     <Box
-      bgcolor="#111B21" // WhatsApp dark background
+      bgcolor={bgDeep}
       height="100%"
       display="flex"
       alignItems="center"
@@ -13,45 +43,78 @@ const Home = () => {
       flexDirection="column"
       px={3}
     >
-      <Box
-        sx={{
-          backgroundColor: "#202C33", // Chat bubble background
-          borderRadius: "1rem",
-          padding: "3rem",
-          boxShadow: "0 8px 24px rgba(0, 0, 0, 0.2)", // dark shadow
-          border: "1px solid #2A3942",
-          maxWidth: "520px",
-          textAlign: "center",
-        }}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
       >
-        <Typography
-          variant="h3"
+        <Box
           sx={{
-            background: "linear-gradient(90deg, #00A884, #25D366)", // WhatsApp green gradient
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            fontWeight: "bold",
-            mb: 2,
+            backgroundColor: bgElevated,
+            borderRadius: "1.25rem",
+            padding: { xs: "2rem", sm: "3rem" },
+            boxShadow: "0 12px 32px rgba(0, 0, 0, 0.35)",
+            border: `1px solid ${borderSubtle}`,
+            maxWidth: "520px",
+            textAlign: "center",
           }}
         >
-          👋 Welcome to Dribble <p>Real Time Chatting Application</p> 
-        </Typography>
+          <Typography
+            variant="h4"
+            sx={{
+              background: accentTextGradient,
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
+              mb: 1,
+            }}
+          >
+            Welcome to Threads
+          </Typography>
 
-        <Typography
-          variant="h6"
-          sx={{
-            color: "#E9EDEF", // WhatsApp text
-            fontSize: "1.1rem",
-            mb: 1,
-          }}
-        >
-          Simple. Secure. Reliable messaging.
-        </Typography>
+          <Typography
+            variant="body1"
+            sx={{
+              color: textSecondary,
+              mb: 3,
+            }}
+          >
+            Fast, simple, real-time messaging — your chats stay in sync
+            everywhere.
+          </Typography>
 
-        <Typography variant="body1" sx={{ color: "#8696A0" }}>
-          Choose a conversation from the sidebar or start a new one. Your chats are end-to-end encrypted and always in sync.
-        </Typography>
-      </Box>
+          <Stack spacing={1.5} textAlign="left">
+            {tips.map((tip, index) => (
+              <Stack
+                key={index}
+                direction="row"
+                spacing={1.5}
+                alignItems="center"
+              >
+                <Box
+                  sx={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: "0.6rem",
+                    bgcolor: accentSoft,
+                    color: textPrimary,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  {tip.icon}
+                </Box>
+                <Typography variant="body2" sx={{ color: textSecondary }}>
+                  {tip.text}
+                </Typography>
+              </Stack>
+            ))}
+          </Stack>
+        </Box>
+      </motion.div>
     </Box>
   );
 };

@@ -1,115 +1,3 @@
-// import React, { useEffect } from "react";
-// import { useInputValidation } from "6pp";
-// import {
-//   Container,
-//   Paper,
-//   Stack,
-//   Typography,
-//   TextField,
-//   Button,
-// } from "@mui/material";
-// import { Navigate } from "react-router-dom";
-// import { useDispatch, useSelector } from "react-redux";
-// import { adminLogin, getAdmin } from "../../redux/thunk/admin";
-
-// const AdminLogin = () => {
-//   const { isAdmin } = useSelector((state) => state.auth);
-//   const dispatch = useDispatch();
-
-//   const secretKey = useInputValidation("");
-
-//   const handleLogin = (e) => {
-//     e.preventDefault();
-//     dispatch(adminLogin(secretKey.value));
-//   };
-
-//   useEffect(() => {
-//     dispatch(getAdmin());
-//   }, [dispatch]);
-
-//   if (isAdmin) return <Navigate to="/admin/dashboard" />;
-
-//   return (
-//     <div
-//       style={{
-//         minHeight: "100vh",
-//         backgroundColor: "#121212",
-//         display: "flex",
-//         justifyContent: "center",
-//         alignItems: "center",
-//       }}
-//     >
-//       <Container maxWidth="xs">
-//         <Paper
-//           elevation={4}
-//           sx={{
-//             p: 4,
-//             borderRadius: 3,
-//             backgroundColor: "#1e1e1e",
-//             boxShadow: "0 0 20px rgba(0, 123, 255, 0.3)",
-//           }}
-//         >
-//           <Stack spacing={3} alignItems="center">
-//             <Typography
-//               variant="h4"
-//               fontWeight="bold"
-//               color="#00ADEF"
-//               textAlign="center"
-//             >
-//               Admin Login
-//             </Typography>
-
-//             <form onSubmit={handleLogin} style={{ width: "100%" }}>
-//               <TextField
-//                 required
-//                 fullWidth
-//                 margin="normal"
-//                 label="Secret Key"
-//                 type="password"
-//                 variant="outlined"
-//                 value={secretKey.value}
-//                 onChange={secretKey.changeHandler}
-//                 InputProps={{
-//                   style: { color: "#fff" },
-//                 }}
-//                 InputLabelProps={{
-//                   style: { color: "#888" },
-//                 }}
-//                 sx={{
-//                   "& .MuiOutlinedInput-root": {
-//                     "& fieldset": { borderColor: "#333" },
-//                     "&:hover fieldset": { borderColor: "#00ADEF" },
-//                     "&.Mui-focused fieldset": { borderColor: "#00ADEF" },
-//                   },
-//                 }}
-//               />
-
-//               <Button
-//                 type="submit"
-//                 fullWidth
-//                 variant="contained"
-//                 sx={{
-//                   mt: 2,
-//                   backgroundColor: "#00ADEF",
-//                   color: "#fff",
-//                   fontWeight: "bold",
-//                   ":hover": {
-//                     backgroundColor: "#007bbd",
-//                   },
-//                 }}
-//               >
-//                 Login
-//               </Button>
-//             </form>
-//           </Stack>
-//         </Paper>
-//       </Container>
-//     </div>
-//   );
-// };
-
-// export default AdminLogin;
-
 import React, { useEffect } from "react";
 import { useInputValidation } from "6pp";
 import {
@@ -119,11 +7,23 @@ import {
   Typography,
   TextField,
   Button,
-  Divider,
 } from "@mui/material";
+import { AdminPanelSettings as AdminPanelSettingsIcon } from "@mui/icons-material";
 import { Navigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { adminLogin, getAdmin } from "../../redux/thunk/admin";
+import {
+  accent,
+  accentGradient,
+  accentTextGradient,
+  bgDeep,
+  bgElevated,
+  bgInput,
+  borderStrong,
+  borderSubtle,
+  textPrimary,
+  textSecondary,
+} from "../../constants/colors";
 
 const AdminLogin = () => {
   const { isAdmin } = useSelector((state) => state.auth);
@@ -146,7 +46,7 @@ const AdminLogin = () => {
     <div
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(135deg, #0f0f0f, #1a1a1a)",
+        background: `radial-gradient(ellipse at top, rgba(124, 92, 252, 0.12), transparent 55%), ${bgDeep}`,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -158,56 +58,56 @@ const AdminLogin = () => {
           elevation={6}
           sx={{
             padding: "2.5rem",
-            borderRadius: "1.5rem",
-            background: "#1e1e1e",
-            border: "1px solid #2e2e2e",
-            boxShadow: "0 8px 32px rgba(0, 173, 239, 0.2)",
+            borderRadius: "1.25rem",
+            background: bgElevated,
+            backgroundImage: "none",
+            border: `1px solid ${borderSubtle}`,
+            boxShadow: "0 16px 48px rgba(0, 0, 0, 0.4)",
           }}
         >
-          <Stack spacing={3} alignItems="center">
+          <Stack spacing={2} alignItems="center">
+            <AdminPanelSettingsIcon sx={{ fontSize: "2.5rem", color: accent }} />
             <Typography
-              variant="h4"
-              fontWeight="bold"
+              variant="h5"
+              fontWeight={800}
+              letterSpacing="-0.02em"
               sx={{
-                background: "linear-gradient(90deg, #00ADEF, #007bbd)",
+                background: accentTextGradient,
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
             >
-              Admin Login
+              Threads Admin
             </Typography>
-
-            <Divider
-              sx={{
-                width: "100%",
-                borderColor: "#444",
-              }}
-            />
+            <Typography variant="body2" sx={{ color: textSecondary }}>
+              Enter the secret key to continue
+            </Typography>
 
             <form onSubmit={handleLogin} style={{ width: "100%" }}>
               <TextField
                 required
                 fullWidth
                 margin="normal"
-                label="Secret Key"
+                label="Secret key"
                 type="password"
                 variant="outlined"
                 value={secretKey.value}
                 onChange={secretKey.changeHandler}
                 InputProps={{
-                  style: { color: "#fefefe" },
+                  sx: {
+                    color: textPrimary,
+                    backgroundColor: bgInput,
+                    borderRadius: "0.625rem",
+                  },
                 }}
                 InputLabelProps={{
-                  style: { color: "#aaa" },
+                  sx: { color: textSecondary },
                 }}
                 sx={{
                   "& .MuiOutlinedInput-root": {
-                    "& fieldset": { borderColor: "#333" },
-                    "&:hover fieldset": { borderColor: "#00ADEF" },
-                    "&.Mui-focused fieldset": { borderColor: "#00ADEF" },
-                  },
-                  "& .MuiInputBase-input": {
-                    fontSize: "1rem",
+                    "& fieldset": { borderColor: borderSubtle },
+                    "&:hover fieldset": { borderColor: borderStrong },
+                    "&.Mui-focused fieldset": { borderColor: accent },
                   },
                 }}
               />
@@ -217,20 +117,21 @@ const AdminLogin = () => {
                 fullWidth
                 variant="contained"
                 sx={{
-                  mt: 3,
+                  mt: 2,
                   py: 1.2,
-                  fontWeight: "bold",
-                  fontSize: "1rem",
-                  borderRadius: "0.75rem",
-                  background: "linear-gradient(90deg, #00ADEF, #007bbd)",
+                  fontWeight: 700,
+                  fontSize: "0.95rem",
+                  borderRadius: "0.625rem",
+                  background: accentGradient,
                   color: "white",
-                  boxShadow: "0 4px 10px rgba(0, 173, 239, 0.2)",
+                  boxShadow: "0 4px 16px rgba(124, 92, 252, 0.35)",
                   ":hover": {
-                    background: "linear-gradient(90deg, #007bbd, #005f99)",
+                    background: accentGradient,
+                    opacity: 0.92,
                   },
                 }}
               >
-                Login
+                Log in
               </Button>
             </form>
           </Stack>
@@ -241,4 +142,3 @@ const AdminLogin = () => {
 };
 
 export default AdminLogin;
-
