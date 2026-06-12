@@ -15,6 +15,8 @@ import { NEW_MESSAGE_ALERT, ONLINE_USERS, REFETCH_CHATS, NEW_REQUEST } from '../
 import { incrementNotification, setNewMessageAlert } from '../../redux/reducers/chat';
 import { getOrSaveFromLocalStorge } from '../../lib/features';
 import DeleteChatMenu from '../dialogs/DeleteChatMenu';
+import { ChatListSkeleton } from './Loaders';
+import { bgDeep, bgSurface, borderSubtle, textPrimary } from '../../constants/colors';
 
 const AppLayout = () => (WrappedComponent) => {
   return (props) => {
@@ -90,7 +92,11 @@ const AppLayout = () => (WrappedComponent) => {
         {isLoading ? (
           <Skeleton />
         ) : (
-          <Drawer open={isMobile} onClose={handleMobileClose}>
+          <Drawer
+            open={isMobile}
+            onClose={handleMobileClose}
+            PaperProps={{ sx: { bgcolor: bgSurface, backgroundImage: "none" } }}
+          >
             <ChatList
               w="70vw"
               chats={data?.chats}
@@ -107,8 +113,8 @@ const AppLayout = () => (WrappedComponent) => {
           direction="row"
           height="calc(100vh - 4rem)"
           sx={{
-            bgcolor: "#0d0d0d",
-            color: "#fff",
+            bgcolor: bgDeep,
+            color: textPrimary,
             justifyContent: "space-between",
             alignItems: "flex-start",
           }}
@@ -119,12 +125,12 @@ const AppLayout = () => (WrappedComponent) => {
             height="100%"
             sx={{
               display: { xs: "none", sm: "block" },
-              borderRight: "1px solid #1a1a1a",
-              bgcolor: "#121212",
+              borderRight: `1px solid ${borderSubtle}`,
+              bgcolor: bgSurface,
             }}
           >
             {isLoading ? (
-              <Skeleton />
+              <ChatListSkeleton />
             ) : (
               <ChatList
                 chats={data?.chats}
@@ -141,9 +147,7 @@ const AppLayout = () => (WrappedComponent) => {
             size={{ xs: 12, sm: 8, md: 5, lg: 6 }}
             height="100%"
             sx={{
-              bgcolor: "#181818",
-              borderLeft: { md: "1px solid #1a1a1a" },
-              borderRight: { md: "1px solid #1a1a1a" },
+              bgcolor: bgDeep,
             }}
           >
             <WrappedComponent {...props} chatId={chatId} />
@@ -156,8 +160,8 @@ const AppLayout = () => (WrappedComponent) => {
             sx={{
               display: { xs: "none", md: "block" },
               padding: "2rem",
-              bgcolor: "#121212",
-              borderLeft: "1px solid #1a1a1a",
+              bgcolor: bgSurface,
+              borderLeft: `1px solid ${borderSubtle}`,
               overflowY: "auto",
             }}
           >

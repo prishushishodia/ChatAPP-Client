@@ -4,6 +4,13 @@ import Stack from "@mui/material/Stack";
 import { memo } from "react";
 import AvatarCard from "./AvatarCard";
 import { motion } from "framer-motion";
+import {
+  accent,
+  accentSoft,
+  online as onlineColor,
+  textPrimary,
+  textSecondary,
+} from "../../constants/colors";
 
 const ChatItem = ({
   avatar = [],
@@ -26,49 +33,77 @@ const ChatItem = ({
       onContextMenu={(e) => handleDeleteChat(e, _id, groupChat)}
     >
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
+        initial={{ opacity: 0, y: -12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.05 * index }}
+        transition={{ delay: 0.04 * index }}
         style={{
           display: "flex",
           alignItems: "center",
-          gap: "1rem",
-          backgroundColor: sameSender ? "#1a1a2e" : "transparent",
-          color: "#e0e0e0",
+          gap: "0.875rem",
+          backgroundColor: sameSender ? accentSoft : "transparent",
+          borderLeft: sameSender ? `3px solid ${accent}` : "3px solid transparent",
+          color: textPrimary,
           padding: "0.75rem 1rem",
-          borderBottom: "1px solid #2c2c3a",
+          margin: "0.125rem 0.5rem",
+          borderRadius: "0.75rem",
           cursor: "pointer",
           position: "relative",
-          transition: "background-color 0.3s ease",
+          transition: "background-color 0.2s ease",
         }}
       >
-        <AvatarCard avatar={avatar} />
+        <Box position="relative" flexShrink={0}>
+          <AvatarCard avatar={avatar} />
+          {isOnline && (
+            <Box
+              sx={{
+                width: 11,
+                height: 11,
+                borderRadius: "50%",
+                backgroundColor: onlineColor,
+                border: "2px solid #10141C",
+                position: "absolute",
+                right: "0.4rem",
+                bottom: "0.1rem",
+              }}
+            />
+          )}
+        </Box>
 
-        <Stack spacing={0.3}>
-          <Typography fontWeight="bold" color="#ffffff">
+        <Stack spacing={0.2} flexGrow={1} minWidth={0}>
+          <Typography fontWeight={600} noWrap sx={{ color: textPrimary }}>
             {name}
           </Typography>
 
-          {newMessageAlert && (
-            <Typography variant="caption" color="#2196F3">
-              {newMessageAlert.count} New Message{newMessageAlert.count > 1 && "s"}
+          {newMessageAlert ? (
+            <Typography variant="caption" sx={{ color: accent, fontWeight: 600 }}>
+              {newMessageAlert.count} new message{newMessageAlert.count > 1 ? "s" : ""}
+            </Typography>
+          ) : (
+            <Typography variant="caption" noWrap sx={{ color: textSecondary }}>
+              {groupChat ? "Group chat" : isOnline ? "Online" : ""}
             </Typography>
           )}
         </Stack>
 
-        {isOnline && (
+        {newMessageAlert && (
           <Box
             sx={{
-              width: 10,
-              height: 10,
-              borderRadius: "50%",
-              backgroundColor: "#00FF00",
-              position: "absolute",
-              right: "1rem",
-              top: "50%",
-              transform: "translateY(-50%)",
+              minWidth: 20,
+              height: 20,
+              px: 0.5,
+              borderRadius: "10px",
+              backgroundColor: accent,
+              color: "#fff",
+              fontSize: "0.7rem",
+              fontWeight: 700,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
             }}
-          />
+          >
+            {newMessageAlert.count}
+          </Box>
         )}
       </motion.div>
     </Link>

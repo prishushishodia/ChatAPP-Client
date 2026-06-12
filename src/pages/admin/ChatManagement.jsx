@@ -6,6 +6,7 @@ import Table from "../../components/shared/Table";
 import { useGetChatsStatsQuery } from "../../redux/api/api";
 import { useErrors } from "../../hooks/hooks";
 import { transformImage } from "../../lib/features";
+import { bgElevated } from "../../constants/colors";
 
 const columns = [
   {
@@ -73,7 +74,7 @@ const columns = [
 ];
 
 const ChatManagement = () => {
-  const { loading, data, error, isError } = useGetChatsStatsQuery("");
+  const { isLoading, data, error, isError } = useGetChatsStatsQuery("");
 
   useErrors([
     {
@@ -103,31 +104,11 @@ const ChatManagement = () => {
 
   return (
     <AdminLayout>
-      <div
-        style={{
-          backgroundColor: "#121212",
-          minHeight: "100vh",
-          padding: "2rem",
-          color: "#fff",
-        }}
-      >
-        {loading ? (
-          <Skeleton height={"100vh"} sx={{ bgcolor: "#1e1e1e" }} />
+      <div style={{ minHeight: "100vh", padding: "2rem 0" }}>
+        {isLoading ? (
+          <Skeleton variant="rounded" height="85vh" sx={{ bgcolor: bgElevated, mx: "2rem", borderRadius: "1rem" }} />
         ) : (
-          <Table
-            heading="All Chats"
-            columns={columns}
-            rows={rows}
-            sx={{
-              backgroundColor: "#1e1e1e",
-              color: "#fff",
-              "& .table-header": {
-                backgroundColor: "#1e1e1e",
-                color: "#00ADEF",
-                fontWeight: "bold",
-              },
-            }}
-          />
+          <Table heading="Chats" columns={columns} rows={rows} />
         )}
       </div>
     </AdminLayout>

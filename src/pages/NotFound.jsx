@@ -1,87 +1,85 @@
-// import React from "react";
-// import { Error as ErrorIcon } from "@mui/icons-material";
-// import { Container, Stack, Typography } from "@mui/material";
-// import { Link } from "react-router-dom";
-
-// const NotFound = () => {
-//   return (
-//     <Container maxWidth="lg" sx={{ height: "100vh" }}>
-//       <Stack
-//         alignItems={"center"}
-//         spacing={"2rem"}
-//         justifyContent={"center"}
-//         height="100%"
-//       >
-//         <ErrorIcon sx={{ fontSize: "10rem" }} />
-//         <Typography variant="h1">404</Typography>
-//         <Typography variant="h3">Not Found</Typography>
-//         <Link to="/">Go back to home</Link>
-//       </Stack>
-//     </Container>
-//   );
-// };
-
-// export default NotFound;
-
 import React from "react";
-import { Error as ErrorIcon } from "@mui/icons-material";
-import { Container, Stack, Typography, Button } from "@mui/material";
+import { SearchOff as SearchOffIcon } from "@mui/icons-material";
+import { Box, Stack, Typography, Button } from "@mui/material";
 import { Link } from "react-router-dom";
+import {
+  accentGradient,
+  accentTextGradient,
+  bgDeep,
+  bgElevated,
+  borderSubtle,
+  textMuted,
+  textSecondary,
+} from "../constants/colors";
 
 const NotFound = () => {
   return (
-    <Container
-      maxWidth="lg"
+    <Box
       sx={{
-        height: "100vh",
-        background: "linear-gradient(135deg, #f3e8dc, #e9d5ff)",
+        minHeight: "100vh",
+        background: `radial-gradient(ellipse at top, rgba(124, 92, 252, 0.1), transparent 55%), ${bgDeep}`,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        padding: "2rem",
       }}
     >
       <Stack
         alignItems="center"
-        spacing={3}
+        spacing={2}
         justifyContent="center"
         textAlign="center"
         sx={{
-          padding: 4,
-          borderRadius: "1.5rem",
-          backgroundColor: "#fff8f0",
-          boxShadow: "0 8px 24px rgba(101, 81, 58, 0.15)",
-          border: "1px solid #e4cfc1",
+          padding: { xs: "2rem", sm: "3rem 4rem" },
+          borderRadius: "1.25rem",
+          backgroundColor: bgElevated,
+          boxShadow: "0 16px 48px rgba(0, 0, 0, 0.4)",
+          border: `1px solid ${borderSubtle}`,
         }}
       >
-        <ErrorIcon sx={{ fontSize: "8rem", color: "#a1887f" }} />
-        <Typography variant="h1" sx={{ color: "#5d4037", fontWeight: 700 }}>
+        <SearchOffIcon sx={{ fontSize: "4.5rem", color: textMuted }} />
+        <Typography
+          variant="h1"
+          sx={{
+            fontWeight: 800,
+            letterSpacing: "-0.03em",
+            background: accentTextGradient,
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+          }}
+        >
           404
         </Typography>
-        <Typography variant="h4" sx={{ color: "#7b5e57" }}>
-          Oops! Page Not Found
+        <Typography variant="h6" sx={{ color: textSecondary }}>
+          This page doesn't exist
+        </Typography>
+        <Typography variant="body2" sx={{ color: textMuted, maxWidth: "22rem" }}>
+          The link may be broken, or the page may have been moved. Let's get you
+          back to your chats.
         </Typography>
         <Button
           component={Link}
           to="/"
           variant="contained"
           sx={{
-            mt: 2,
-            background: "linear-gradient(90deg, #b499c9, #e9d5ff)",
-            color: "#4e342e",
-            fontWeight: "bold",
+            mt: 1,
+            background: accentGradient,
+            color: "#fff",
+            fontWeight: 700,
             paddingX: 3,
             paddingY: 1,
             borderRadius: "0.75rem",
-            textTransform: "none",
+            boxShadow: "0 4px 16px rgba(124, 92, 252, 0.35)",
             ":hover": {
-              background: "linear-gradient(90deg, #a27cbf, #dcb9ff)",
+              background: accentGradient,
+              opacity: 0.92,
             },
           }}
         >
-          Go back to Home
+          Back to chats
         </Button>
       </Stack>
-    </Container>
+    </Box>
   );
 };
 

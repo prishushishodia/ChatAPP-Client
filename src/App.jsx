@@ -91,6 +91,14 @@ function App() {
         <Toaster
           position="bottom-left"
           reverseOrder={false}
+          toastOptions={{
+            style: {
+              background: "#161C26",
+              color: "#E8ECF4",
+              border: "1px solid #222A38",
+              borderRadius: "0.75rem",
+            },
+          }}
         />
       </ScrollManager>
     </Router>

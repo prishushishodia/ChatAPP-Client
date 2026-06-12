@@ -1,7 +1,13 @@
 import React from "react";
 import { DataGrid } from "@mui/x-data-grid";
 import { Container, Paper, Typography } from "@mui/material";
-import { matBlack } from "../../constants/colors.js";
+import {
+  bgElevated,
+  bgSurface,
+  borderSubtle,
+  textPrimary,
+  textSecondary,
+} from "../../constants/colors.js";
 
 const Table = ({ rows, columns, heading, rowHeight = 52 }) => {
   return (
@@ -11,23 +17,27 @@ const Table = ({ rows, columns, heading, rowHeight = 52 }) => {
       }}
     >
       <Paper
-        elevation={3}
+        elevation={0}
         sx={{
-          padding: "1rem 4rem",
+          padding: { xs: "1rem", md: "1rem 2.5rem" },
           borderRadius: "1rem",
           margin: "auto",
           width: "100%",
           overflow: "hidden",
           height: "100%",
-          boxShadow: "none",
+          bgcolor: bgSurface,
+          backgroundImage: "none",
+          border: `1px solid ${borderSubtle}`,
         }}
       >
         <Typography
-          textAlign={"center"}
-          variant="h4"
+          textAlign="center"
+          variant="h5"
           sx={{
-            margin: "2rem",
-            textTransform: "uppercase",
+            margin: "1.5rem",
+            fontWeight: 700,
+            letterSpacing: "-0.01em",
+            color: textPrimary,
           }}
         >
           {heading}
@@ -41,9 +51,23 @@ const Table = ({ rows, columns, heading, rowHeight = 52 }) => {
           }}
           sx={{
             border: "none",
-            ".table-header": {
-              bgcolor: matBlack,
-              color: "white",
+            color: textPrimary,
+            "& .table-header": {
+              bgcolor: bgElevated,
+              color: textSecondary,
+              fontWeight: 700,
+            },
+            "& .MuiDataGrid-cell": {
+              borderColor: borderSubtle,
+            },
+            "& .MuiDataGrid-row:hover": {
+              bgcolor: bgElevated,
+            },
+            "& .MuiDataGrid-footerContainer": {
+              borderColor: borderSubtle,
+            },
+            "& .MuiDataGrid-columnSeparator": {
+              color: borderSubtle,
             },
           }}
         />
